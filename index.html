@@ -786,7 +786,7 @@
             <label style="margin-top:12px;">发给朋友的一句话
               <textarea id="shareMessage" placeholder="比如：我在用这个做每日计划和打卡，你也可以试试。"></textarea>
             </label>
-            <div class="helper">带目标模板只会带上目标方向、当前阶段、每日投入时间和问题描述。不会分享你的本地数据，也不会分享 AI 访问密码。</div>
+          <div class="helper">短链接只带目标方向、当前阶段和每日投入时间。你的打卡、复盘、访问密码不会分享给朋友。</div>
             <div class="footer-actions">
               <button class="ghost" id="systemShareBtn">手机分享</button>
               <button class="ghost" id="copyInviteBtn">复制邀请文案</button>
@@ -1109,6 +1109,8 @@
     }
 
     function readInvitePayload() {
+      const shortCode = new URLSearchParams(location.search).get('p');
+      if (shortCode) return readShortInvitePayload(shortCode);
       const raw = new URLSearchParams(location.search).get('starter');
       if (!raw) return null;
       try {
@@ -1120,6 +1122,29 @@
           return null;
         }
       }
+    }
+
+    function readShortInvitePayload(code) {
+      const goalTypes = ['学历提升', '转行求职', '自律生活', '存钱计划', '减脂变美'];
+      const levels = ['基础弱', '刚开始', '能坚持几天', '需要冲刺'];
+      const times = ['30分钟', '1小时', '2小时', '3小时以上'];
+      const clean = String(code || '').replace(/[^0-9a-z]/gi, '');
+      if (clean.length < 3) return null;
+      const typeIndex = parseInt(clean[0], 36);
+      const levelIndex = parseInt(clean[1], 36);
+      const timeIndex = parseInt(clean[2], 36);
+      return {
+        v: 2,
+        from: '朋友',
+        message: '朋友分享给你一份上岸搭子目标模板。',
+        goal: {
+          type: goalTypes[typeIndex] || defaultState.goal.type,
+          level: levels[levelIndex] || defaultState.goal.level,
+          dailyTime: times[timeIndex] || defaultState.goal.dailyTime,
+          targetDate: '',
+          note: '我想每天稳定变好，先从一个小计划开始。'
+        }
+      };
     }
 
     function saveShareFromForm() {
@@ -1141,26 +1166,25 @@
       saveShareFromForm();
       const url = new URL(getShareBaseUrl());
       if (state.share.mode === 'goal') {
-        const payload = {
-          v: 1,
-          from: state.share.name || '朋友',
-          message: state.share.message,
-          goal: {
-            type: state.goal.type,
-            level: state.goal.level,
-            dailyTime: state.goal.dailyTime,
-            targetDate: state.goal.targetDate,
-            note: state.goal.note
-          }
-        };
-        url.searchParams.set('starter', JSON.stringify(payload));
+        const goalTypes = ['学历提升', '转行求职', '自律生活', '存钱计划', '减脂变美'];
+        const levels = ['基础弱', '刚开始', '能坚持几天', '需要冲刺'];
+        const times = ['30分钟', '1小时', '2小时', '3小时以上'];
+        const code = [
+          Math.max(0, goalTypes.indexOf(state.goal.type)).toString(36),
+          Math.max(0, levels.indexOf(state.goal.level)).toString(36),
+          Math.max(0, times.indexOf(state.goal.dailyTime)).toString(36)
+        ].join('');
+        url.searchParams.set('p', code);
       }
       return url.toString();
     }
 
     function buildInviteText(link) {
       const name = state.share.name ? `${state.share.name}邀请你一起用` : '分享给你一个';
-      return `${name}「上岸搭子」\n\n${state.share.message}\n\n打开链接：${link}`;
+      const goalLine = state.share.mode === 'goal'
+        ? `目标模板：${state.goal.type} / ${state.goal.level} / 每天${state.goal.dailyTime}\n\n`
+        : '';
+      return `${name}「上岸搭子」\n\n${state.share.message}\n\n${goalLine}打开链接：${link}`;
     }
 
     async function copyText(text) {
