@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>上岸搭子</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --ink: #202124;
+      --muted: #6d7178;
+      --line: #e4ded3;
+      --panel: #fffdf9;
+      --green: #12815f;
+      --green-soft: #dff3eb;
+      --blue: #2f6fbd;
+      --rose: #c44b64;
+      --gold: #a76c00;
+      --shadow: 0 12px 30px rgba(48, 43, 35, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    aside {
+      background: #fffaf1;
+      border-right: 1px solid var(--line);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .mark svg { width: 24px; height: 24px; }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #3b3f45;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .nav-btn.active {
+      background: var(--green-soft);
+      color: #0b5f48;
+      font-weight: 700;
+    }
+
+    .side-card {
+      margin-top: 26px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .side-card .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .streak {
+      display: flex;
+      align-items: end;
+      gap: 6px;
+    }
+
+    .streak strong {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    main {
+      padding: 26px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .primary, .ghost, .icon-btn {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      padding: 0 15px;
+      font-weight: 700;
+    }
+
+    .ghost {
+      background: #fff;
+      color: var(--ink);
+      padding: 0 14px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .metric .name {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .metric svg {
+      width: 24px;
+      height: 24px;
+      color: var(--green);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e8e2d8;
+      border-radius: 8px;
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #cfd6d2;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .check.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .task.done .task-title {
+      text-decoration: line-through;
+      color: #8b9096;
+    }
+
+    .task-title {
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .task-meta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: #f1eee8;
+      color: #555b62;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .mood {
+      min-height: 76px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      gap: 3px;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+
+    .mood.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #0b5f48;
+      font-weight: 700;
+    }
+
+    .mood svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .mood span {
+      font-size: 12px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: #eee8df;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      transition: width .2s ease;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-block {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .time {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 3px;
+    }
+
+    .time-block strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .time-block p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: #3f444a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #d9d2c7;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 106px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .review-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-card textarea {
+      min-height: 96px;
+    }
+
+    .insight {
+      padding: 14px;
+      border-radius: 8px;
+      background: #f2f6ff;
+      border: 1px solid #dbe6ff;
+      color: #25456e;
+      line-height: 1.65;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .helper {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .ai-status {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .ai-status.error { color: #b42318; }
+    .ai-status.ok { color: #0b5f48; }
+
+    @media (max-width: 920px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        height: auto;
+        position: static;
+        padding: 16px;
+      }
+      nav {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn {
+        white-space: nowrap;
+      }
+      .side-card { display: none; }
+      main { padding: 16px; }
+      .span-4, .span-5, .span-7, .span-8, .span-12 { grid-column: span 12; }
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-grid { grid-template-columns: 1fr; }
+      .mood-grid { grid-template-columns: repeat(5, minmax(54px, 1fr)); }
+      .bubble { max-width: 88%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 19c4-1 7-4 9-8"></path>
+            <path d="M13 5h6v6"></path>
+            <path d="M14 5l5 5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>上岸搭子</h1>
+          <p>陪你每天变好一点</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-page="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M3 10h18"></path></svg>
+          今日
+        </button>
+        <button class="nav-btn" data-page="goal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          目标
+        </button>
+        <button class="nav-btn" data-page="review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V4a2 2 0 0 1 2-2h12v20H6a2 2 0 0 1-2-2.5Z"></path><path d="M8 7h6"></path><path d="M8 11h8"></path></svg>
+          复盘
+        </button>
+        <button class="nav-btn" data-page="growth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12 16V8"></path><path d="M16 16v-9"></path></svg>
+          成长
+        </button>
+      </nav>
+      <div class="side-card">
+        <div class="label">连续打卡</div>
+        <div class="streak"><strong id="sideStreak">0</strong><span>天</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <section id="today" class="page active">
+        <div class="topbar">
+          <div>
+            <h2>今天的上岸节奏</h2>
+            <p id="todaySubtitle">先完成三个小任务，让今天不白过。</p>
+          </div>
+          <div class="inline-actions">
+            <button class="ghost" id="templateBtn">模板计划</button>
+            <button class="primary" id="regenerateBtn">AI 生成今日计划</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel span-4 metric">
+            <div><div class="name">今日完成</div><strong id="doneCount">0/0</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>
+          </div>
+          <div class="panel span-4 metric">
+            <div><div class="name">当前阶段</div><strong id="stageText">起步</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="m17 5-5-3-5 3"></path><path d="m17 19-5 3-5-3"></path></svg>
+          </div>
+          <div class="panel span-4 metric">
+            <div><div class="name">情绪状态</div><strong id="moodText">未记录</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path></svg>
+          </div>
+
+          <div class="panel span-7">
+            <div class="section-head">
+              <div>
+                <h3>今日任务</h3>
+                <span>任务越小，越容易开始。</span>
+              </div>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <div class="panel span-5">
+            <div class="section-head">
+              <div>
+                <h3>今天心情</h3>
+                <span>先接住情绪，再推进事情。</span>
+              </div>
+            </div>
+            <div class="mood-grid" id="moodGrid"></div>
+            <div class="insight" id="moodAdvice" style="margin-top:12px;">记录一下状态，我会给你一个适合今天的行动建议。</div>
+          </div>
+
+          <div class="panel span-12">
+            <div class="section-head">
+              <div>
+                <h3>推荐节奏</h3>
+                <span>按你的目标自动生成。</span>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="goal" class="page">
+        <div class="topbar">
+          <div>
+            <h2>设定你的上岸目标</h2>
+            <p>先别追求完美计划，明确方向和每天最小行动。</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="form-grid">
+            <label>目标方向
+              <select id="goalType">
+                <option value="学历提升">学历提升</option>
+                <option value="转行求职">转行求职</option>
+                <option value="自律生活">自律生活</option>
+                <option value="存钱计划">存钱计划</option>
+                <option value="减脂变美">减脂变美</option>
+              </select>
+            </label>
+            <label>当前阶段
+              <select id="level">
+                <option value="基础弱">基础弱</option>
+                <option value="刚开始">刚开始</option>
+                <option value="能坚持几天">能坚持几天</option>
+                <option value="需要冲刺">需要冲刺</option>
+              </select>
+            </label>
+            <label>每日可投入时间
+              <select id="dailyTime">
+                <option value="30分钟">30分钟</option>
+                <option value="1小时">1小时</option>
+                <option value="2小时">2小时</option>
+                <option value="3小时以上">3小时以上</option>
+              </select>
+            </label>
+            <label>目标日期
+              <input id="targetDate" type="date">
+            </label>
+          </div>
+          <label style="margin-top:12px;">你最想解决的问题
+            <textarea id="goalNote" placeholder="比如：我基础弱，想提升学历跳出现在的圈子，但不知道每天该做什么。"></textarea>
+          </label>
+          <div class="form-grid" style="margin-top:12px;">
+            <label>AI 接口地址
+              <input id="aiEndpoint" placeholder="https://你的后端地址/api/chat">
+            </label>
+            <label>访问密码
+              <input id="aiPassword" type="password" placeholder="WEB_PASSWORD">
+            </label>
+          </div>
+          <div class="helper">这里填你的 AI 后端接口和访问密码。不要把 DeepSeek API Key 填在网页里，API Key 应继续放在云函数环境变量。</div>
+          <div class="ai-status" id="aiStatus">未调用 AI。你也可以先用模板计划。</div>
+          <div class="footer-actions">
+            <button class="ghost" id="resetBtn">重置</button>
+            <button class="primary" id="saveGoalBtn">保存并生成计划</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="review" class="page">
+        <div class="topbar">
+          <div>
+            <h2>晚间复盘</h2>
+            <p>复盘不是批评自己，是把明天变得更容易。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel span-7 review-card">
+            <label>今天做成了什么？
+              <textarea id="winText" placeholder="哪怕只是看了 10 分钟书，也算。"></textarea>
+            </label>
+            <label>今天卡在哪里？
+              <textarea id="blockText" placeholder="比如拖延、情绪低、时间不够、没人监督。"></textarea>
+            </label>
+            <label>明天只做哪一件最重要的小事？
+              <textarea id="tomorrowText" placeholder="写一个小到不会害怕的动作。"></textarea>
+            </label>
+            <div class="footer-actions">
+              <button class="primary" id="saveReviewBtn">保存复盘</button>
+            </div>
+          </div>
+          <div class="panel span-5">
+            <div class="section-head">
+              <h3>搭子反馈</h3>
+              <span>根据今天记录生成</span>
+            </div>
+            <div class="insight" id="reviewInsight">完成一次复盘后，这里会给你明天的调整建议。</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="growth" class="page">
+        <div class="topbar">
+          <div>
+            <h2>成长记录</h2>
+            <p>这里不展示焦虑，只展示你已经往前走了多少。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel span-4 metric">
+            <div><div class="name">累计完成任务</div><strong id="totalDone">0</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <div class="panel span-4 metric">
+            <div><div class="name">复盘次数</div><strong id="reviewCount">0</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M8 9h8"></path><path d="M8 13h6"></path></svg>
+          </div>
+          <div class="panel span-4 metric">
+            <div><div class="name">成长称号</div><strong id="titleText">起步搭子</strong></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M5 6H3a3 3 0 0 0 3 3h1"></path><path d="M19 6h2a3 3 0 0 1-3 3h-1"></path></svg>
+          </div>
+          <div class="panel span-12">
+            <div class="section-head">
+              <h3>最近记录</h3>
+              <span>只保存在当前浏览器</span>
+            </div>
+            <div class="timeline" id="historyList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const storageKey = 'shangan_dazi_mvp';
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const defaultState = {
+      goal: {
+        type: '学历提升',
+        level: '基础弱',
+        dailyTime: '1小时',
+        targetDate: '',
+        note: '我基础比较弱，想提升学历和能力，跳出现在的圈子。'
+      },
+      ai: {
+        endpoint: 'https://1449753318-3tb305nltj.ap-guangzhou.tencentscf.com/api/chat',
+        password: ''
+      },
+      days: {},
+      stats: { totalDone: 0, reviews: 0, streak: 0 },
+      history: []
+    };
+
+    const icons = {
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"></path></svg>',
+      calm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>',
+      tired: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M8 15h8"></path><path d="M9 10h.01"></path><path d="M15 10h.01"></path></svg>',
+      anxious: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M8 15s1.5-2 4-2 4 2 4 2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>',
+      focused: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>',
+      low: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M8 16c1.5-1 6.5-1 8 0"></path></svg>'
+    };
+
+    let state = loadState();
+    ensureToday();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        return {
+          ...structuredClone(defaultState),
+          ...saved,
+          goal: { ...defaultState.goal, ...(saved.goal || {}) },
+          ai: { ...defaultState.ai, ...(saved.ai || {}) },
+          stats: { ...defaultState.stats, ...(saved.stats || {}) }
+        };
+      } catch (_) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function ensureToday() {
+      if (!state.days[todayKey]) {
+        state.days[todayKey] = { tasks: buildTasks(), mood: '', review: null };
+      }
+      saveState();
+    }
+
+    function buildTasks() {
+      const goal = state.goal;
+      const templates = {
+        '学历提升': [
+          ['看 20 分钟基础课', '上午', '只看一个小节，不追求一次学完。'],
+          ['整理 5 个知识点', '下午', '写成自己的话，比抄一遍更有效。'],
+          ['做 10 道练习题', '晚上', '错题先标记，不急着否定自己。'],
+          ['睡前复盘 3 行', '睡前', '写下今天学了什么、卡在哪里。']
+        ],
+        '转行求职': [
+          ['拆解 1 个目标岗位', '上午', '看招聘要求，圈出高频能力。'],
+          ['补 1 个技能小点', '下午', '只学一个知识点，马上做小练习。'],
+          ['优化 1 段简历', '晚上', '把经历写成动作和结果。'],
+          ['记录 1 个作品想法', '睡前', '小作品比空想更有说服力。']
+        ],
+        '自律生活': [
+          ['起床后喝水并整理床铺', '上午', '用小动作启动今天。'],
+          ['完成 25 分钟专注', '下午', '手机放远，只做一件事。'],
+          ['散步或拉伸 15 分钟', '晚上', '让身体先恢复秩序。'],
+          ['睡前不刷短视频 20 分钟', '睡前', '降低明天起步难度。']
+        ],
+        '存钱计划': [
+          ['记录今天固定支出', '上午', '先看清钱去了哪里。'],
+          ['取消 1 个非必要消费', '下午', '不是不花钱，是把钱花在目标上。'],
+          ['检查 1 个自动扣费', '晚上', '清理隐形支出。'],
+          ['写下明天预算', '睡前', '提前决定，减少冲动。']
+        ],
+        '减脂变美': [
+          ['喝水并吃够蛋白质', '上午', '先保证身体不乱。'],
+          ['步行 20 分钟', '下午', '不需要猛练，先稳定出现。'],
+          ['晚饭七分饱', '晚上', '不极端节食，保持可持续。'],
+          ['睡前记录体感', '睡前', '关注精神和状态，不只看体重。']
+        ]
+      };
+      return (templates[goal.type] || templates['学历提升']).map((item, index) => ({
+        id: `${Date.now()}-${index}`,
+        title: item[0],
+        period: item[1],
+        note: item[2],
+        done: false
+      }));
+    }
+
+    function renderAll() {
+      const day = state.days[todayKey];
+      const done = day.tasks.filter(t => t.done).length;
+      const total = day.tasks.length;
+      const percent = total ? Math.round(done / total * 100) : 0;
+      document.getElementById('sideStreak').textContent = state.stats.streak || 0;
+      document.getElementById('doneCount').textContent = `${done}/${total}`;
+      document.getElementById('progressText').textContent = `${percent}%`;
+      document.getElementById('progressFill').style.width = `${percent}%`;
+      document.getElementById('stageText').textContent = state.goal.level;
+      document.getElementById('moodText').textContent = day.mood || '未记录';
+      document.getElementById('todaySubtitle').textContent = `${state.goal.type} · 每天${state.goal.dailyTime} · ${state.goal.level}`;
+      renderTasks();
+      renderMoods();
+      renderTimeline();
+      renderGoalForm();
+      renderReview();
+      renderGrowth();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      state.days[todayKey].tasks.forEach(task => {
+        const row = document.createElement('div');
+        row.className = `task ${task.done ? 'done' : ''}`;
+        row.innerHTML = `
+          <button class="check ${task.done ? 'done' : ''}" aria-label="切换完成">${task.done ? icons.check : ''}</button>
+          <div>
+            <div class="task-title">${task.title}</div>
+            <div class="task-meta">${task.note}</div>
+          </div>
+          <span class="pill">${task.period}</span>
+        `;
+        row.querySelector('.check').onclick = () => {
+          task.done = !task.done;
+          if (task.done) state.stats.totalDone = (state.stats.totalDone || 0) + 1;
+          updateStreak();
+          saveState();
+          renderAll();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function renderMoods() {
+      const moods = [
+        ['平静', icons.calm, '今天适合稳定推进，给自己安排一个不被打扰的 25 分钟。'],
+        ['疲惫', icons.tired, '今天不要硬冲，先完成最小任务，保住连续性。'],
+        ['焦虑', icons.anxious, '先把任务缩小到 10 分钟，开始比想清楚更重要。'],
+        ['专注', icons.focused, '今天可以做一件稍难的任务，把状态用起来。'],
+        ['低落', icons.low, '先做一件能立刻完成的小事，让自己看到一点掌控感。']
+      ];
+      const grid = document.getElementById('moodGrid');
+      const advice = document.getElementById('moodAdvice');
+      grid.innerHTML = '';
+      moods.forEach(([name, icon, tip]) => {
+        const btn = document.createElement('button');
+        btn.className = `mood ${state.days[todayKey].mood === name ? 'active' : ''}`;
+        btn.innerHTML = `${icon}<span>${name}</span>`;
+        btn.onclick = () => {
+          state.days[todayKey].mood = name;
+          saveState();
+          renderAll();
+        };
+        grid.appendChild(btn);
+      });
+      const current = moods.find(item => item[0] === state.days[todayKey].mood);
+      advice.textContent = current ? current[2] : '记录一下状态，我会给你一个适合今天的行动建议。';
+    }
+
+    function renderTimeline() {
+      const timeline = document.getElementById('timeline');
+      const custom = state.days[todayKey].timeline;
+      if (Array.isArray(custom) && custom.length) {
+        timeline.innerHTML = custom.map(item => `
+          <div class="time-block">
+            <div class="time">${item.time || item.period || '安排'}</div>
+            <div><strong>${item.title || '行动建议'}</strong><p>${item.text || item.note || ''}</p></div>
+          </div>
+        `).join('');
+        return;
+      }
+      const map = {
+        '上午': '启动任务，先做最小动作，不刷手机热身。',
+        '下午': '处理最需要脑力的一件事，限定时间，不求完美。',
+        '晚上': '完成练习或整理输出，让今天有可见成果。',
+        '睡前': '三行复盘，给明天留一个清晰入口。'
+      };
+      timeline.innerHTML = Object.entries(map).map(([time, text]) => `
+        <div class="time-block">
+          <div class="time">${time}</div>
+          <div><strong>${state.goal.type}节奏</strong><p>${text}</p></div>
+        </div>
+      `).join('');
+    }
+
+    function renderGoalForm() {
+      document.getElementById('goalType').value = state.goal.type;
+      document.getElementById('level').value = state.goal.level;
+      document.getElementById('dailyTime').value = state.goal.dailyTime;
+      document.getElementById('targetDate').value = state.goal.targetDate || '';
+      document.getElementById('goalNote').value = state.goal.note || '';
+      document.getElementById('aiEndpoint').value = state.ai.endpoint || '';
+      document.getElementById('aiPassword').value = state.ai.password || '';
+    }
+
+    function renderReview() {
+      const review = state.days[todayKey].review || {};
+      document.getElementById('winText').value = review.win || '';
+      document.getElementById('blockText').value = review.block || '';
+      document.getElementById('tomorrowText').value = review.tomorrow || '';
+      document.getElementById('reviewInsight').textContent = review.insight || '完成一次复盘后，这里会给你明天的调整建议。';
+    }
+
+    function renderGrowth() {
+      document.getElementById('totalDone').textContent = state.stats.totalDone || 0;
+      document.getElementById('reviewCount').textContent = state.stats.reviews || 0;
+      const done = state.stats.totalDone || 0;
+      document.getElementById('titleText').textContent = done >= 60 ? '黄金执行者' : done >= 25 ? '白银自律人' : done >= 8 ? '青铜上岸人' : '起步搭子';
+      const history = document.getElementById('historyList');
+      if (!state.history.length) {
+        history.innerHTML = '<div class="insight">还没有记录。今天完成任务或复盘后，这里会出现你的成长轨迹。</div>';
+        return;
+      }
+      history.innerHTML = state.history.slice(-8).reverse().map(item => `
+        <div class="time-block">
+          <div class="time">${item.date}</div>
+          <div><strong>${item.title}</strong><p>${item.text}</p></div>
+        </div>
+      `).join('');
+    }
+
+    function updateStreak() {
+      const doneToday = state.days[todayKey].tasks.some(t => t.done);
+      state.stats.streak = doneToday ? Math.max(1, state.stats.streak || 0) : 0;
+    }
+
+    function saveGoalFromForm() {
+      state.goal = {
+        type: document.getElementById('goalType').value,
+        level: document.getElementById('level').value,
+        dailyTime: document.getElementById('dailyTime').value,
+        targetDate: document.getElementById('targetDate').value,
+        note: document.getElementById('goalNote').value.trim()
+      };
+      state.ai = {
+        endpoint: document.getElementById('aiEndpoint').value.trim(),
+        password: document.getElementById('aiPassword').value
+      };
+      saveState();
+    }
+
+    function setAiStatus(message, type = '') {
+      const el = document.getElementById('aiStatus');
+      el.textContent = message;
+      el.className = `ai-status ${type}`.trim();
+    }
+
+    function buildAiPrompt() {
+      return [
+        '你是一个面向年轻人的自我提升计划教练，产品名叫“上岸搭子”。',
+        '请根据用户目标生成今天可执行的计划。',
+        '要求：任务要小、具体、适合基础弱和容易拖延的人；不要鸡汤；不要解释。',
+        '只返回 JSON，不要 Markdown，不要代码块。',
+        'JSON 格式必须是：',
+        '{"tasks":[{"title":"任务名","period":"上午/下午/晚上/睡前","note":"执行提示"}],"timeline":[{"time":"上午","title":"节奏标题","text":"具体建议"}],"advice":"一句鼓励但务实的建议"}',
+        `目标方向：${state.goal.type}`,
+        `当前阶段：${state.goal.level}`,
+        `每日可投入时间：${state.goal.dailyTime}`,
+        `目标日期：${state.goal.targetDate || '未设置'}`,
+        `用户问题：${state.goal.note || '想每天稳定变好'}`
+      ].join('\n');
+    }
+
+    function parseAiJson(text) {
+      const cleaned = String(text || '').trim()
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```$/i, '')
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start >= 0 && end > start) {
+          return JSON.parse(cleaned.slice(start, end + 1));
+        }
+        throw new Error('AI 返回内容不是可解析的 JSON');
+      }
+    }
+
+    async function generateAiPlan() {
+      saveGoalFromForm();
+      if (!state.ai.endpoint) {
+        setAiStatus('请先填写 AI 接口地址，或使用模板计划。', 'error');
+        return false;
+      }
+
+      setAiStatus('AI 正在生成今日计划...', '');
+      const body = new URLSearchParams();
+      body.set('password', state.ai.password || '');
+      body.set('messages', JSON.stringify([{ role: 'user', content: buildAiPrompt() }]));
+
+      const res = await fetch(state.ai.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body.toString()
+      });
+      const raw = await res.text();
+      let data = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        throw new Error(raw.slice(0, 300) || '接口返回不是 JSON');
+      }
+      if (!data.ok) throw new Error(data.error || 'AI 接口请求失败');
+
+      const plan = parseAiJson(data.answer);
+      if (!Array.isArray(plan.tasks) || !plan.tasks.length) {
+        throw new Error('AI 没有返回任务列表');
+      }
+
+      state.days[todayKey].tasks = plan.tasks.slice(0, 6).map((item, index) => ({
+        id: `ai-${Date.now()}-${index}`,
+        title: String(item.title || `任务 ${index + 1}`).slice(0, 40),
+        period: String(item.period || '今日').slice(0, 10),
+        note: String(item.note || '完成一个小动作即可。').slice(0, 90),
+        done: false
+      }));
+      state.days[todayKey].timeline = Array.isArray(plan.timeline) ? plan.timeline.slice(0, 5) : [];
+      state.history.push({ date: todayKey, title: 'AI 生成计划', text: plan.advice || `${state.goal.type} 今日计划已更新。` });
+      saveState();
+      setAiStatus(plan.advice || 'AI 计划已生成。', 'ok');
+      renderAll();
+      return true;
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.nav-btn').forEach(item => item.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.page).classList.add('active');
+      };
+    });
+
+    document.getElementById('templateBtn').onclick = () => {
+      saveGoalFromForm();
+      state.days[todayKey].tasks = buildTasks();
+      state.days[todayKey].timeline = null;
+      state.history.push({ date: todayKey, title: '生成模板计划', text: `${state.goal.type} · ${state.goal.level} · 每天${state.goal.dailyTime}` });
+      saveState();
+      setAiStatus('已使用模板生成今日计划。', 'ok');
+      renderAll();
+    };
+
+    document.getElementById('regenerateBtn').onclick = async () => {
+      const btn = document.getElementById('regenerateBtn');
+      btn.disabled = true;
+      btn.textContent = '生成中...';
+      try {
+        await generateAiPlan();
+      } catch (err) {
+        setAiStatus(`AI 生成失败：${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'AI 生成今日计划';
+      }
+    };
+
+    document.getElementById('saveGoalBtn').onclick = async () => {
+      saveGoalFromForm();
+      state.history.push({ date: todayKey, title: '更新目标', text: `${state.goal.type} · ${state.goal.level} · 每天${state.goal.dailyTime}` });
+      saveState();
+      const btn = document.getElementById('saveGoalBtn');
+      btn.disabled = true;
+      btn.textContent = '生成中...';
+      try {
+        await generateAiPlan();
+        document.querySelector('[data-page="today"]').click();
+      } catch (err) {
+        state.days[todayKey].tasks = buildTasks();
+        state.days[todayKey].timeline = null;
+        saveState();
+        setAiStatus(`AI 生成失败，已先使用模板计划：${err.message}`, 'error');
+        renderAll();
+        document.querySelector('[data-page="today"]').click();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '保存并生成计划';
+      }
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      if (!confirm('清空本地数据并恢复默认状态？')) return;
+      state = structuredClone(defaultState);
+      ensureToday();
+      renderAll();
+    };
+
+    document.getElementById('saveReviewBtn').onclick = () => {
+      const win = document.getElementById('winText').value.trim();
+      const block = document.getElementById('blockText').value.trim();
+      const tomorrow = document.getElementById('tomorrowText').value.trim();
+      const insight = block
+        ? `明天先绕开“${block.slice(0, 18)}”这个阻力，把任务缩小到 10 分钟。你不需要一口气改变人生，只需要让明天比今天更容易开始。`
+        : '今天已经有推进了。明天继续保持一个小动作，稳定比爆发更重要。';
+      state.days[todayKey].review = { win, block, tomorrow, insight };
+      state.stats.reviews = (state.stats.reviews || 0) + 1;
+      state.history.push({ date: todayKey, title: '完成复盘', text: win || tomorrow || '完成了一次晚间复盘。' });
+      saveState();
+      renderAll();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
