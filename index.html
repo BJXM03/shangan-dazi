@@ -476,6 +476,69 @@
     .ai-status.error { color: #b42318; }
     .ai-status.ok { color: #0b5f48; }
 
+    .share-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .share-preview {
+      border: 1px solid #dbe6ff;
+      background: #f7faff;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .share-preview h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .share-preview p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .share-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .share-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #dfe9fb;
+      color: #31445d;
+      line-height: 1.5;
+    }
+
+    .share-list strong {
+      color: #1f2c3b;
+      white-space: nowrap;
+    }
+
+    .share-output {
+      margin-top: 12px;
+      min-height: 92px;
+      font-size: 13px;
+    }
+
+    .copy-status {
+      min-height: 20px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .copy-status.ok { color: #0b5f48; }
+    .copy-status.error { color: #b42318; }
+
     @media (max-width: 920px) {
       .app { grid-template-columns: 1fr; }
       aside {
@@ -499,6 +562,7 @@
         align-items: stretch;
       }
       .form-grid { grid-template-columns: 1fr; }
+      .share-layout { grid-template-columns: 1fr; }
       .mood-grid { grid-template-columns: repeat(5, minmax(54px, 1fr)); }
       .bubble { max-width: 88%; }
     }
@@ -532,6 +596,10 @@
         <button class="nav-btn" data-page="review">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V4a2 2 0 0 1 2-2h12v20H6a2 2 0 0 1-2-2.5Z"></path><path d="M8 7h6"></path><path d="M8 11h8"></path></svg>
           复盘
+        </button>
+        <button class="nav-btn" data-page="share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4"></path><path d="m8.6 13.5 6.8 4"></path></svg>
+          分享
         </button>
         <button class="nav-btn" data-page="growth">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12 16V8"></path><path d="M16 16v-9"></path></svg>
@@ -695,6 +763,51 @@
         </div>
       </section>
 
+      <section id="share" class="page">
+        <div class="topbar">
+          <div>
+            <h2>分享给朋友使用</h2>
+            <p>生成一个干净的体验链接。朋友打开后可以直接用，不会看到你的打卡、复盘和访问密码。</p>
+          </div>
+        </div>
+        <div class="share-layout">
+          <div class="panel">
+            <div class="form-grid">
+              <label>你的称呼
+                <input id="shareName" placeholder="比如：川">
+              </label>
+              <label>分享方式
+                <select id="shareMode">
+                  <option value="goal">带我的目标模板</option>
+                  <option value="clean">只分享空白体验版</option>
+                </select>
+              </label>
+            </div>
+            <label style="margin-top:12px;">发给朋友的一句话
+              <textarea id="shareMessage" placeholder="比如：我在用这个做每日计划和打卡，你也可以试试。"></textarea>
+            </label>
+            <div class="helper">带目标模板只会带上目标方向、当前阶段、每日投入时间和问题描述。不会分享你的本地数据，也不会分享 AI 访问密码。</div>
+            <div class="footer-actions">
+              <button class="ghost" id="systemShareBtn">手机分享</button>
+              <button class="ghost" id="copyInviteBtn">复制邀请文案</button>
+              <button class="primary" id="makeShareBtn">生成分享链接</button>
+            </div>
+            <textarea class="share-output" id="shareOutput" readonly placeholder="点击“生成分享链接”后，这里会出现可复制的链接。"></textarea>
+            <div class="copy-status" id="shareStatus"></div>
+          </div>
+          <div class="share-preview">
+            <h3>朋友打开后会看到</h3>
+            <p id="sharePreviewText">一份适合当前目标的上岸计划工具，可以自己设置目标、生成今日任务、打卡和复盘。</p>
+            <div class="share-list">
+              <div><strong>目标</strong><span id="sharePreviewGoal">学历提升</span></div>
+              <div><strong>阶段</strong><span id="sharePreviewLevel">基础弱</span></div>
+              <div><strong>时间</strong><span id="sharePreviewTime">每天1小时</span></div>
+              <div><strong>数据</strong><span>朋友独立保存，互不影响</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="growth" class="page">
         <div class="topbar">
           <div>
@@ -742,6 +855,11 @@
         endpoint: 'https://1449753318-3tb305nltj.ap-guangzhou.tencentscf.com/api/chat',
         password: ''
       },
+      share: {
+        name: '',
+        mode: 'goal',
+        message: '我在用上岸搭子做每日计划和打卡，你也试试。'
+      },
       days: {},
       stats: { totalDone: 0, reviews: 0, streak: 0 },
       history: []
@@ -761,13 +879,24 @@
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        const savedRaw = localStorage.getItem(storageKey);
+        const saved = JSON.parse(savedRaw || '{}');
+        const invited = !savedRaw ? readInvitePayload() : null;
+        const base = structuredClone(defaultState);
+        if (invited) {
+          if (invited.goal) base.goal = { ...base.goal, ...invited.goal };
+          if (invited.from) base.share.name = invited.from;
+          if (invited.message) {
+            base.history.push({ date: todayKey, title: '收到好友邀请', text: invited.message });
+          }
+        }
         return {
-          ...structuredClone(defaultState),
+          ...base,
           ...saved,
-          goal: { ...defaultState.goal, ...(saved.goal || {}) },
-          ai: { ...defaultState.ai, ...(saved.ai || {}) },
-          stats: { ...defaultState.stats, ...(saved.stats || {}) }
+          goal: { ...base.goal, ...(saved.goal || {}) },
+          ai: { ...base.ai, ...(saved.ai || {}) },
+          share: { ...base.share, ...(saved.share || {}) },
+          stats: { ...base.stats, ...(saved.stats || {}) }
         };
       } catch (_) {
         return structuredClone(defaultState);
@@ -845,6 +974,7 @@
       renderTimeline();
       renderGoalForm();
       renderReview();
+      renderShare();
       renderGrowth();
     }
 
@@ -959,6 +1089,96 @@
           <div><strong>${item.title}</strong><p>${item.text}</p></div>
         </div>
       `).join('');
+    }
+
+    function renderShare() {
+      document.getElementById('shareName').value = state.share.name || '';
+      document.getElementById('shareMode').value = state.share.mode || 'goal';
+      document.getElementById('shareMessage').value = state.share.message || '';
+      updateSharePreview();
+    }
+
+    function updateSharePreview() {
+      const mode = document.getElementById('shareMode')?.value || state.share.mode || 'goal';
+      document.getElementById('sharePreviewGoal').textContent = mode === 'goal' ? state.goal.type : '朋友自己设置';
+      document.getElementById('sharePreviewLevel').textContent = mode === 'goal' ? state.goal.level : '朋友自己选择';
+      document.getElementById('sharePreviewTime').textContent = mode === 'goal' ? `每天${state.goal.dailyTime}` : '朋友自己填写';
+      document.getElementById('sharePreviewText').textContent = mode === 'goal'
+        ? '朋友会先看到你分享的目标模板，然后在自己的手机上独立打卡。'
+        : '朋友会看到一个全新的空白体验版，可以自己设置目标。';
+    }
+
+    function readInvitePayload() {
+      const raw = new URLSearchParams(location.search).get('starter');
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (_) {
+        try {
+          return JSON.parse(decodeURIComponent(raw));
+        } catch (err) {
+          return null;
+        }
+      }
+    }
+
+    function saveShareFromForm() {
+      state.share = {
+        name: document.getElementById('shareName').value.trim(),
+        mode: document.getElementById('shareMode').value,
+        message: document.getElementById('shareMessage').value.trim() || defaultState.share.message
+      };
+      saveState();
+      updateSharePreview();
+    }
+
+    function getShareBaseUrl() {
+      if (location.protocol === 'file:') return 'https://bjxm03.github.io/shangan-dazi/';
+      return `${location.origin}${location.pathname}`;
+    }
+
+    function buildShareLink() {
+      saveShareFromForm();
+      const url = new URL(getShareBaseUrl());
+      if (state.share.mode === 'goal') {
+        const payload = {
+          v: 1,
+          from: state.share.name || '朋友',
+          message: state.share.message,
+          goal: {
+            type: state.goal.type,
+            level: state.goal.level,
+            dailyTime: state.goal.dailyTime,
+            targetDate: state.goal.targetDate,
+            note: state.goal.note
+          }
+        };
+        url.searchParams.set('starter', JSON.stringify(payload));
+      }
+      return url.toString();
+    }
+
+    function buildInviteText(link) {
+      const name = state.share.name ? `${state.share.name}邀请你一起用` : '分享给你一个';
+      return `${name}「上岸搭子」\n\n${state.share.message}\n\n打开链接：${link}`;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const area = document.getElementById('shareOutput');
+      area.value = text;
+      area.focus();
+      area.select();
+      document.execCommand('copy');
+    }
+
+    function setShareStatus(message, type = '') {
+      const el = document.getElementById('shareStatus');
+      el.textContent = message;
+      el.className = `copy-status ${type}`.trim();
     }
 
     function updateStreak() {
@@ -1142,6 +1362,49 @@
       state.history.push({ date: todayKey, title: '完成复盘', text: win || tomorrow || '完成了一次晚间复盘。' });
       saveState();
       renderAll();
+    };
+
+    document.getElementById('shareName').oninput = saveShareFromForm;
+    document.getElementById('shareMode').onchange = saveShareFromForm;
+    document.getElementById('shareMessage').oninput = saveShareFromForm;
+
+    document.getElementById('makeShareBtn').onclick = async () => {
+      const link = buildShareLink();
+      document.getElementById('shareOutput').value = link;
+      try {
+        await copyText(link);
+        setShareStatus('分享链接已生成并复制，可以直接发给朋友。', 'ok');
+      } catch (_) {
+        setShareStatus('链接已生成。如果没有自动复制，手动选中上面的链接复制即可。', 'error');
+      }
+    };
+
+    document.getElementById('copyInviteBtn').onclick = async () => {
+      const link = buildShareLink();
+      const text = buildInviteText(link);
+      document.getElementById('shareOutput').value = text;
+      try {
+        await copyText(text);
+        setShareStatus('邀请文案已复制，可以粘贴到微信发给朋友。', 'ok');
+      } catch (_) {
+        setShareStatus('文案已生成。如果没有自动复制，手动选中上面的内容复制即可。', 'error');
+      }
+    };
+
+    document.getElementById('systemShareBtn').onclick = async () => {
+      const link = buildShareLink();
+      const text = buildInviteText(link);
+      document.getElementById('shareOutput').value = text;
+      if (!navigator.share) {
+        setShareStatus('当前浏览器不支持系统分享，已生成文案，请复制后发给朋友。', 'error');
+        return;
+      }
+      try {
+        await navigator.share({ title: '上岸搭子', text: state.share.message, url: link });
+        setShareStatus('已打开手机分享面板。', 'ok');
+      } catch (_) {
+        setShareStatus('分享已取消。你也可以复制文案发给朋友。', '');
+      }
     };
 
     renderAll();
